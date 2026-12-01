@@ -94,7 +94,7 @@
   <!-- HEADER CHÍNH -->
   <header class="sticky top-0 z-40 glass-header border-b border-[#cfe4fa] shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 md:h-20 gap-3 md:gap-6">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3 xl:gap-4">
         
        
 <!-- Logo -->
@@ -119,46 +119,98 @@
 
 
         <!-- Thanh tìm kiếm trực tiếp trên Header -->
-       <div class="w-56 lg:w-64 xl:w-72 flex-shrink-0 hidden sm:block">
-          <div class="relative">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5c7e9e] text-sm"></i>
-            <input 
-              type="search" 
-              id="headerSearchInput" 
-              placeholder="Tìm iPhone 18 Pro Max, iPhone Duo, AirPods Pro 3..." 
-              class="w-full h-11 bg-[#eaf4ff] hover:bg-[#e3f1ff] focus:bg-white border border-[#c7def7] focus:border-[#3b8fe6] text-[#174978] placeholder-[#6f93b5] rounded-full py-2.5 pl-10 pr-4 text-sm outline-none transition-all"
-            />
-          </div>
+      <div class="w-48 lg:w-56 xl:w-60 2xl:w-64 flex-shrink min-w-0 hidden sm:block">
+    <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5c7e9e] text-sm"></i>
+
+        <input 
+            type="search" 
+            id="headerSearchInput" 
+            placeholder="Tìm iPhone 18 Pro Max, iPhone Duo, AirPods Pro 3..." 
+            class="w-full h-11 bg-[#eaf4ff] hover:bg-[#e3f1ff] focus:bg-white border border-[#c7def7] focus:border-[#3b8fe6] text-[#174978] placeholder-[#6f93b5] rounded-full py-2.5 pl-10 pr-4 text-sm outline-none transition-all"
+        />
+
+        <!-- DANH SÁCH GỢI Ý -->
+        <div id="desktopSearchSuggestions"
+             class="hidden absolute top-full left-0 w-[400px] max-w-[calc(100vw-2rem)] mt-2 bg-white border border-[#cfe4fa] rounded-2xl shadow-xl overflow-hidden z-50 max-h-80 overflow-y-auto">
+        </div>
+    </div>
+</div>
+
+       <!-- Menu điều hướng nhanh (Desktop) -->
+<nav class="hidden xl:flex items-center gap-4 text-[13px] font-semibold text-[#174978] whitespace-nowrap flex-shrink">
+    <button onclick="quickFilter('all-iphone')" class="hover:text-[#3b8fe6] transition-colors whitespace-nowrap">iPhone</button>
+    <button onclick="quickFilter('airpods')" class="hover:text-[#3b8fe6] transition-colors whitespace-nowrap">Tai nghe AirPods</button>
+    <button onclick="quickFilter('charger-cable')" class="hover:text-[#3b8fe6] transition-colors whitespace-nowrap">Sạc &amp; Cáp</button>
+    <button onclick="quickFilter('case-other')" class="hover:text-[#3b8fe6] transition-colors whitespace-nowrap">Ốp lưng &amp; Phụ kiện</button>
+    <a href="#combo-section" class="hover:text-[#3b8fe6] transition-colors whitespace-nowrap">Ưu đãi Combo</a>
+    <a href="#compare-section" class="hover:text-[#3b8fe6] transition-colors whitespace-nowrap">So sánh</a>
+</nav>
+
+<!-- Actions: Yêu thích, Giỏ hàng, Đăng nhập, Menu Mobile -->
+<div class="flex items-center gap-3 flex-shrink-0 whitespace-nowrap">
+
+    <!-- Yêu thích -->
+    <button onclick="openWishlistModal()" class="relative w-10 h-10 rounded-full bg-[#eaf4ff] hover:bg-[#d8ebff] border border-[#c7def7] text-[#1b5796] hover:text-rose-600 flex items-center justify-center transition-colors" title="Danh sách yêu thích">
+        <i class="fa-regular fa-heart text-base"></i>
+        <span id="wishBadge" class="absolute -top-1 -right-1 bg-rose-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+    </button>
+
+    <!-- Giỏ hàng -->
+    <button onclick="openCartDrawer()" class="relative flex items-center gap-1.5 bg-[#3b8fe6] hover:bg-[#2574c9] text-white px-2.5 py-2 rounded-full text-xs font-bold shadow-sm transition-all whitespace-nowrap">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="hidden md:inline">Giỏ hàng</span>
+        <span id="cartBadge" class="bg-white text-[#2574c9] text-[11px] font-extrabold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+    </button>
+
+    
+<!-- TÀI KHOẢN -->
+<div class="relative ml-2" id="accountMenuWrapper">
+
+    <!-- Nút Đăng nhập / Tài khoản -->
+    <button
+        type="button"
+        id="accountButton"
+        onclick="handleAccountButtonClick()"
+        class="flex items-center gap-2 px-3 py-3 rounded-full text-[#174978] hover:bg-[#eaf4ff] transition-all text-sm font-bold whitespace-nowrap"
+    >
+        <i class="fa-regular fa-user text-base"></i>
+        <span id="accountButtonText">Đăng nhập</span>
+        <i id="accountArrow" class="fa-solid fa-chevron-down text-[10px] hidden"></i>
+    </button>
+
+    <!-- Menu tài khoản -->
+    <div
+        id="accountDropdown"
+        class="hidden absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-xl border border-[#d7e8f8] z-50 overflow-hidden"
+    >
+        <div class="px-4 py-4 bg-[#eaf4ff] border-b border-[#d7e8f8]">
+            <p class="text-xs text-[#6483a3]">Tài khoản của bạn</p>
+            <p id="accountPhoneText" class="font-bold text-[#174978] mt-1"></p>
         </div>
 
-        <!-- Menu điều hướng nhanh (Desktop) -->
-        <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-[#174978]">
-          <button onclick="quickFilter('all-iphone')" class="hover:text-[#3b8fe6] transition-colors">iPhone</button>
-          <button onclick="quickFilter('airpods')" class="hover:text-[#3b8fe6] transition-colors">Tai nghe AirPods</button>
-          <button onclick="quickFilter('charger-cable')" class="hover:text-[#3b8fe6] transition-colors">Sạc &amp; Cáp</button>
-          <button onclick="quickFilter('case-other')" class="hover:text-[#3b8fe6] transition-colors">Ốp lưng &amp; Phụ kiện</button>
-          <a href="#combo-section" class="hover:text-[#3b8fe6] transition-colors">Ưu đãi Combo</a>
-          <a href="#compare-section" class="hover:text-[#3b8fe6] transition-colors">So sánh</a>
-        </nav>
+        <div class="p-2">
+            <button onclick="openAccountInfo()" class="w-full flex items-center gap-3 px-3 py-3 text-sm text-[#174978] hover:bg-[#eaf4ff] rounded-xl text-left">
+                <i class="fa-regular fa-user w-5"></i>
+                Thông tin tài khoản
+            </button>
 
-        <!-- Actions: Yêu thích, Giỏ hàng, Menu Mobile -->
-        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-          <button onclick="openWishlistModal()" class="relative w-10 h-10 rounded-full bg-[#eaf4ff] hover:bg-[#d8ebff] border border-[#c7def7] text-[#1b5796] hover:text-rose-600 flex items-center justify-center transition-colors" title="Danh sách yêu thích">
-            <i class="fa-regular fa-heart text-base"></i>
-            <span id="wishBadge" class="absolute -top-1 -right-1 bg-rose-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-          </button>
+            <button onclick="openOrderHistory()" class="w-full flex items-center gap-3 px-3 py-3 text-sm text-[#174978] hover:bg-[#eaf4ff] rounded-xl text-left">
+                <i class="fa-solid fa-box w-5"></i>
+                Lịch sử đơn hàng
+            </button>
 
-          <button onclick="openCartDrawer()" class="relative flex items-center gap-2 bg-[#3b8fe6] hover:bg-[#2574c9] text-white px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-sm transition-all">
-            <i class="fa-solid fa-bag-shopping"></i>
-            <span class="hidden md:inline">Giỏ hàng</span>
-            <span id="cartBadge" class="bg-white text-[#2574c9] text-[11px] font-extrabold px-1.5 py-0.2 rounded-full min-w-[20px] text-center">0</span>
-          </button>
+            <div class="border-t border-gray-100 my-2"></div>
 
-          <button onclick="toggleMobileMenu()" class="xl:hidden w-10 h-10 rounded-full bg-[#eaf4ff] border border-[#c7def7] text-[#174978] flex items-center justify-center" aria-label="Menu">
-            <i class="fa-solid fa-bars"></i>
-          </button>
+            <button onclick="logoutAppleStore()" class="w-full flex items-center gap-3 px-3 py-3 text-sm text-red-600 hover:bg-red-50 rounded-xl text-left">
+                <i class="fa-solid fa-right-from-bracket w-5"></i>
+                Đăng xuất
+            </button>
         </div>
-      </div>
+    </div>
+</div>
+
+</div>
 
       <!-- Thanh tìm kiếm cho Mobile -->
       <div class="sm:hidden pb-3">
@@ -170,6 +222,9 @@
             placeholder="Tìm iPhone, AirPods, Sạc 20W..." 
             class="w-full bg-[#eaf4ff] border border-[#c7def7] focus:bg-white focus:border-[#3b8fe6] text-[#174978] placeholder-[#6f93b5] rounded-full py-2 pl-9 pr-4 text-xs outline-none"
           />
+          <div id="mobileSearchSuggestions"
+     class="hidden absolute top-full left-0 right-0 mt-2 bg-white border border-[#cfe4fa] rounded-2xl shadow-xl overflow-hidden z-50 max-h-72 overflow-y-auto">
+</div>
         </div>
       </div>
     </div>
@@ -529,6 +584,89 @@
             </table>
           </div>
         </div>
+
+<!-- KHU VỰC TỰ CHỌN 2 IPHONE ĐỂ SO SÁNH -->
+<div class="mt-10 bg-white rounded-3xl border border-[#cfe4fa] shadow-sm p-5 md:p-8">
+
+    <div class="text-center mb-7">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#3b8fe6]">
+            So sánh theo nhu cầu
+        </span>
+        <h3 class="text-xl md:text-2xl font-extrabold text-[#143d66] mt-2">
+            Tự Chọn Hai Sản Phẩm Để So Sánh
+        </h3>
+        <p class="text-sm text-[#5c7e9e] mt-2">
+            Lựa chọn hai mẫu iPhone bất kỳ để đối chiếu thông số và giá bán.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- SẢN PHẨM THỨ NHẤT -->
+        <div class="border border-[#cfe4fa] rounded-2xl p-4 bg-[#edf6ff]">
+            <div class="text-sm font-extrabold text-[#1b5796] mb-3">
+                SẢN PHẨM THỨ NHẤT
+            </div>
+
+           <div id="comparePreview1"
+     class="h-36 flex items-center justify-center mb-3 bg-[#edf6ff] rounded-xl">
+                <i class="fa-solid fa-mobile-screen-button text-5xl text-[#b8d5f2]"></i>
+            </div>
+
+            <select id="compareProduct1"
+                class="w-full p-3 rounded-xl border border-[#c7def7] bg-white text-sm text-[#174978] outline-none focus:border-[#3b8fe6]">
+                <option value="">-- Chọn iPhone thứ nhất --</option>
+            </select>
+
+            <div id="compareName1"
+                 class="text-center text-sm font-bold text-[#174978] mt-3">
+                Chưa chọn sản phẩm
+            </div>
+        </div>
+
+        <!-- SẢN PHẨM THỨ HAI -->
+        <div class="border border-[#cfe4fa] rounded-2xl p-4 bg-[#edf6ff]">
+            <div class="text-sm font-extrabold text-[#1b5796] mb-3">
+                SẢN PHẨM THỨ HAI
+            </div>
+
+            <div id="comparePreview2"
+     class="h-36 flex items-center justify-center mb-3 bg-[#edf6ff] rounded-xl">
+                <i class="fa-solid fa-mobile-screen-button text-5xl text-[#b8d5f2]"></i>
+            </div>
+
+            <select id="compareProduct2"
+                class="w-full p-3 rounded-xl border border-[#c7def7] bg-white text-sm text-[#174978] outline-none focus:border-[#3b8fe6]">
+                <option value="">-- Chọn iPhone thứ hai --</option>
+            </select>
+
+            <div id="compareName2"
+                 class="text-center text-sm font-bold text-[#174978] mt-3">
+                Chưa chọn sản phẩm
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-6">
+        <button id="compareNowBtn"
+            type="button"
+            class="px-8 py-3 rounded-full bg-[#3b8fe6] hover:bg-[#2574c9] text-white font-extrabold text-sm shadow-md transition-colors">
+            
+            So Sánh Ngay
+        </button>
+
+        <p id="compareMessage"
+           class="text-xs text-red-500 mt-3 hidden">
+        </p>
+    </div>
+
+    <!-- KẾT QUẢ SO SÁNH -->
+    <div id="compareResult" class="hidden mt-8">
+    </div>
+
+</div>
+
       </div>
     </section>
 
@@ -680,6 +818,289 @@
       </div>
     </div>
   </div>
+<!-- MODAL ĐĂNG NHẬP TÀI KHOẢN -->
+<div id="loginModal"
+     onclick="if(event.target === this) closeLoginModal()"
+     class="fixed inset-0 z-[100] hidden bg-[#14385c]/50 backdrop-blur-sm items-center justify-center p-4">
+
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-[#cfe4fa]">
+
+        <!-- Tiêu đề -->
+        <div class="flex items-center justify-between mb-5">
+            <div>
+                <h3 class="text-xl font-extrabold text-[#174978]">
+                    Đăng nhập
+                </h3>
+                <p class="text-xs text-[#6f93b5] mt-1">
+                    Đăng nhập để quản lý tài khoản mua sắm
+                </p>
+            </div>
+
+            <button type="button"
+                    onclick="closeLoginModal()"
+                    class="w-9 h-9 rounded-full bg-[#eaf4ff] text-[#174978] hover:bg-[#d8ebff]">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- BƯỚC 1: NHẬP SỐ ĐIỆN THOẠI -->
+        <div id="loginPhoneStep">
+
+            <label class="block text-sm font-bold text-[#174978] mb-2">
+                Số điện thoại
+            </label>
+
+            <input
+                type="tel"
+                id="loginPhoneInput"
+                maxlength="10"
+                inputmode="numeric"
+                placeholder="Nhập số điện thoại của bạn"
+                class="w-full border border-[#c7def7] rounded-xl px-4 py-3 text-sm text-[#174978] outline-none focus:border-[#3b8fe6]"
+            />
+
+            <p id="loginPhoneError"
+               class="hidden text-xs text-red-500 mt-2">
+                Vui lòng nhập số điện thoại hợp lệ.
+            </p>
+
+            <button type="button"
+                    onclick="submitPhoneLogin()"
+                    class="w-full mt-5 bg-[#3b8fe6] hover:bg-[#2574c9] text-white font-bold py-3 rounded-xl transition-all">
+                Tiếp tục
+            </button>
+        </div>
+
+        <!-- BƯỚC 2: NHẬP OTP -->
+        <div id="loginOtpStep" class="hidden">
+
+            <p class="text-sm text-[#456d94] mb-4">
+                Nhập mã xác nhận để tiếp tục.
+            </p>
+
+            <label class="block text-sm font-bold text-[#174978] mb-2">
+                Mã xác nhận OTP
+            </label>
+
+            
+<!-- 6 Ô NHẬP MÃ OTP -->
+<div class="flex justify-center gap-2.5" id="otpContainer">
+
+    <input type="text" maxlength="1" inputmode="numeric"
+        class="otp-digit w-11 h-12 sm:w-12 sm:h-14 border-2 border-[#c7def7] rounded-xl text-center text-xl font-bold text-[#174978] outline-none focus:border-[#3b8fe6] focus:bg-[#eaf4ff] transition-all">
+
+    <input type="text" maxlength="1" inputmode="numeric"
+        class="otp-digit w-11 h-12 sm:w-12 sm:h-14 border-2 border-[#c7def7] rounded-xl text-center text-xl font-bold text-[#174978] outline-none focus:border-[#3b8fe6] focus:bg-[#eaf4ff] transition-all">
+
+    <input type="text" maxlength="1" inputmode="numeric"
+        class="otp-digit w-11 h-12 sm:w-12 sm:h-14 border-2 border-[#c7def7] rounded-xl text-center text-xl font-bold text-[#174978] outline-none focus:border-[#3b8fe6] focus:bg-[#eaf4ff] transition-all">
+
+    <input type="text" maxlength="1" inputmode="numeric"
+        class="otp-digit w-11 h-12 sm:w-12 sm:h-14 border-2 border-[#c7def7] rounded-xl text-center text-xl font-bold text-[#174978] outline-none focus:border-[#3b8fe6] focus:bg-[#eaf4ff] transition-all">
+
+    <input type="text" maxlength="1" inputmode="numeric"
+        class="otp-digit w-11 h-12 sm:w-12 sm:h-14 border-2 border-[#c7def7] rounded-xl text-center text-xl font-bold text-[#174978] outline-none focus:border-[#3b8fe6] focus:bg-[#eaf4ff] transition-all">
+
+    <input type="text" maxlength="1" inputmode="numeric"
+        class="otp-digit w-11 h-12 sm:w-12 sm:h-14 border-2 border-[#c7def7] rounded-xl text-center text-xl font-bold text-[#174978] outline-none focus:border-[#3b8fe6] focus:bg-[#eaf4ff] transition-all">
+
+</div>
+
+<!-- INPUT ẨN LƯU MÃ OTP -->
+<input type="hidden" id="loginOtpInput">
+
+            <p id="loginOtpError"
+               class="hidden text-xs text-red-500 mt-2">
+                Vui lòng nhập đủ 6 chữ số.
+            </p>
+
+            <button type="button"
+                    onclick="verifyDemoOTP()"
+                    class="w-full mt-5 bg-[#3b8fe6] hover:bg-[#2574c9] text-white font-bold py-3 rounded-xl transition-all">
+                Xác nhận đăng nhập
+            </button>
+
+            <button type="button"
+                    onclick="backToPhoneLogin()"
+                    class="w-full mt-3 text-sm font-semibold text-[#3b8fe6]">
+                Quay lại
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- POPUP THÔNG TIN TÀI KHOẢN -->
+<div id="accountInfoModal"
+     onclick="if(event.target === this) closeAccountInfo()"
+     class="fixed inset-0 z-[110] hidden bg-[#14385c]/50 backdrop-blur-sm items-center justify-center p-4">
+
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-[#cfe4fa]">
+
+        <!-- TIÊU ĐỀ -->
+        <div class="flex items-center justify-between mb-5">
+            <div>
+                <h3 class="text-xl font-extrabold text-[#174978]">
+                    Thông tin tài khoản
+                </h3>
+                <p class="text-xs text-[#6f93b5] mt-1">
+                    Cập nhật thông tin cá nhân của bạn
+                </p>
+            </div>
+
+            <button type="button"
+                    onclick="closeAccountInfo()"
+                    class="w-9 h-9 rounded-full bg-[#eaf4ff] text-[#174978]">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- SỐ ĐIỆN THOẠI -->
+        <div class="mb-4">
+            <label class="block text-sm font-bold text-[#174978] mb-2">
+                Số điện thoại
+            </label>
+
+            <input type="text"
+                   id="accountInfoPhone"
+                   readonly
+                   class="w-full bg-[#f1f6fc] border border-[#c7def7] rounded-xl px-4 py-3 text-sm text-[#6483a3] outline-none">
+        </div>
+
+        <!-- HỌ TÊN -->
+        <div class="mb-4">
+            <label class="block text-sm font-bold text-[#174978] mb-2">
+                Họ và tên
+            </label>
+
+            <input type="text"
+                   id="accountInfoName"
+                   maxlength="60"
+                   placeholder="Nhập họ và tên của bạn"
+                   class="w-full border border-[#c7def7] rounded-xl px-4 py-3 text-sm text-[#174978] outline-none focus:border-[#3b8fe6]">
+        </div>
+
+        <!-- EMAIL -->
+        <div class="mb-4">
+            <label class="block text-sm font-bold text-[#174978] mb-2">
+                Email
+            </label>
+
+            <input type="email"
+                   id="accountInfoEmail"
+                   placeholder="Nhập địa chỉ email"
+                   class="w-full border border-[#c7def7] rounded-xl px-4 py-3 text-sm text-[#174978] outline-none focus:border-[#3b8fe6]">
+        </div>
+
+        <!-- ĐỊA CHỈ NHẬN HÀNG -->
+<div class="mb-4">
+
+    <label class="block text-sm font-bold text-[#174978] mb-2">
+        Địa chỉ nhận hàng
+    </label>
+
+    <!-- TỈNH / THÀNH PHỐ -->
+    <div class="mb-3">
+        <select id="accountInfoProvince"
+                class="w-full border border-[#c7def7] rounded-xl px-4 py-3 text-sm text-[#174978] outline-none focus:border-[#3b8fe6]">
+            <option value="">Chọn Tỉnh/Thành phố</option>
+        </select>
+    </div>
+
+    <!-- PHƯỜNG / XÃ -->
+    <div class="mb-3">
+        <select id="accountInfoWard"
+                disabled
+                class="w-full border border-[#c7def7] rounded-xl px-4 py-3 text-sm text-[#174978] outline-none focus:border-[#3b8fe6] disabled:bg-gray-100 disabled:text-gray-400">
+            <option value="">Chọn Phường/Xã</option>
+        </select>
+    </div>
+
+    <!-- ĐỊA CHỈ CỤ THỂ -->
+    <div>
+        <textarea id="accountInfoDetail"
+                  rows="2"
+                  placeholder="Số nhà, tên đường, căn hộ..."
+                  class="w-full border border-[#c7def7] rounded-xl px-4 py-3 text-sm text-[#174978] outline-none focus:border-[#3b8fe6] resize-none"></textarea>
+    </div>
+
+</div>
+
+        <p id="accountInfoError"
+           class="hidden text-xs text-red-500 mb-3"></p>
+
+        <!-- NÚT LƯU -->
+        <button type="button"
+                onclick="saveAccountInfo()"
+                class="w-full bg-[#3b8fe6] hover:bg-[#2574c9] text-white font-bold py-3 rounded-xl transition-all">
+            Lưu thông tin
+        </button>
+
+    </div>
+</div>
+
+<!-- POPUP LỊCH SỬ ĐƠN HÀNG -->
+<div id="orderHistoryModal"
+     onclick="if(event.target === this) closeOrderHistory()"
+     class="fixed inset-0 z-[110] hidden bg-[#14385c]/50 backdrop-blur-sm items-center justify-center p-4">
+
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-7 shadow-2xl border border-[#cfe4fa]">
+
+        <!-- TIÊU ĐỀ -->
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h3 class="text-xl font-extrabold text-[#174978]">
+                    Đơn hàng của tôi
+                </h3>
+                <p class="text-xs text-[#6f93b5] mt-1">
+                    Theo dõi các đơn hàng của bạn
+                </p>
+            </div>
+
+            <button type="button"
+                    onclick="closeOrderHistory()"
+                    class="w-9 h-9 rounded-full bg-[#eaf4ff] text-[#174978]">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- BỘ LỌC ĐƠN HÀNG -->
+        <div class="flex flex-wrap gap-2 mb-5">
+            <button onclick="filterOrders('all')"
+                    class="order-filter px-4 py-2 rounded-full text-xs font-bold bg-[#3b8fe6] text-white">
+                Tất cả
+            </button>
+
+            <button onclick="filterOrders('pending')"
+                    class="order-filter px-4 py-2 rounded-full text-xs font-bold bg-[#eaf4ff] text-[#174978]">
+                Chờ xác nhận
+            </button>
+
+            <button onclick="filterOrders('shipping')"
+                    class="order-filter px-4 py-2 rounded-full text-xs font-bold bg-[#eaf4ff] text-[#174978]">
+                Đang giao
+            </button>
+
+            <button onclick="filterOrders('completed')"
+                    class="order-filter px-4 py-2 rounded-full text-xs font-bold bg-[#eaf4ff] text-[#174978]">
+                Đã giao
+            </button>
+
+            <button onclick="filterOrders('cancelled')"
+                    class="order-filter px-4 py-2 rounded-full text-xs font-bold bg-[#eaf4ff] text-[#174978]">
+                Đã hủy
+            </button>
+        </div>
+
+        <!-- DANH SÁCH ĐƠN HÀNG -->
+        <div id="orderHistoryList" class="space-y-4">
+
+            <!-- ĐƠN HÀNG SẼ ĐƯỢC HIỂN THỊ TẠI ĐÂY -->
+
+        </div>
+
+    </div>
+</div>
 
   <!-- MODAL DANH SÁCH YÊU THÍCH -->
   <div id="wishlistModal" class="fixed inset-0 z-50 hidden bg-[#14385c]/40 backdrop-blur-xs items-center justify-center p-4">
@@ -1326,7 +1747,10 @@ colorImages: {
         { size: "Tiêu chuẩn", price: 490000 }
     ],
 
+    
     compatibleModels: [
+        "iPhone 18 Pro",
+        "iPhone 18 Pro Max",
         "iPhone 17 Pro",
         "iPhone 17 Pro Max",
         "iPhone 16 Pro",
@@ -1343,6 +1767,7 @@ colorImages: {
 
     status: "Sẵn hàng nhiều kích cỡ dòng Pro / Pro Max"
 },
+
       {
         id: 12,
         name: "Cáp sạc USB-C",
@@ -1382,6 +1807,337 @@ colorImages: {
 
     // Định dạng tiền VNĐ
     const formatVND = (amount) => amount.toLocaleString("vi-VN") + "₫";
+
+// ==========================================
+// CHỨC NĂNG TỰ CHỌN 2 IPHONE ĐỂ SO SÁNH
+// ==========================================
+
+// Lấy danh sách iPhone từ mảng products hiện tại
+function getCompareIphones() {
+    return products.filter(p => p.group === "iphone");
+}
+
+// Tránh lỗi khi tên sản phẩm hoặc thông số chứa ký tự HTML
+function compareEscapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// Tìm sản phẩm theo ID
+function getCompareProduct(productId) {
+    return products.find(p =>
+        p.id === Number(productId) && p.group === "iphone"
+    );
+}
+
+// Đổ danh sách iPhone vào hai ô lựa chọn
+function populateCompareOptions() {
+    const select1 = document.getElementById("compareProduct1");
+    const select2 = document.getElementById("compareProduct2");
+
+    if (!select1 || !select2) return;
+
+    const iphoneList = getCompareIphones();
+
+    [select1, select2].forEach((select, index) => {
+        select.innerHTML = `<option value="">-- Chọn iPhone thứ ${index + 1} --</option>`;
+
+        iphoneList.forEach(p => {
+            const option = document.createElement("option");
+            option.value = p.id;
+            option.textContent = p.name;
+            select.appendChild(option);
+        });
+    });
+}
+
+// Không cho phép chọn trùng một sản phẩm ở hai ô
+function updateCompareOptions() {
+    const select1 = document.getElementById("compareProduct1");
+    const select2 = document.getElementById("compareProduct2");
+
+    if (!select1 || !select2) return;
+
+    const id1 = select1.value;
+    const id2 = select2.value;
+
+    Array.from(select1.options).forEach(option => {
+        option.disabled = option.value !== "" && option.value === id2;
+    });
+
+    Array.from(select2.options).forEach(option => {
+        option.disabled = option.value !== "" && option.value === id1;
+    });
+}
+
+// Hiển thị ảnh và tên sản phẩm sau khi lựa chọn
+function updateComparePreview(number) {
+    const select = document.getElementById(`compareProduct${number}`);
+    const preview = document.getElementById(`comparePreview${number}`);
+    const name = document.getElementById(`compareName${number}`);
+
+    if (!select || !preview || !name) return;
+
+    const product = getCompareProduct(select.value);
+
+    if (!product) {
+        preview.innerHTML = `
+            <i class="fa-solid fa-mobile-screen-button text-5xl text-[#b8d5f2]"></i>
+        `;
+        name.textContent = "Chưa chọn sản phẩm";
+        return;
+    }
+
+    name.textContent = product.name;
+
+    if (product.image) {
+        preview.innerHTML = `
+            <img
+                src="${compareEscapeHTML(product.image)}"
+                alt="${compareEscapeHTML(product.name)}"
+                class="h-36 max-w-full object-contain"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            >
+            <i class="fa-solid fa-mobile-screen-button text-5xl text-[#b8d5f2]"
+               style="display:none"></i>
+        `;
+    } else {
+        preview.innerHTML = `
+            <i class="fa-solid fa-mobile-screen-button text-5xl text-[#b8d5f2]"></i>
+        `;
+    }
+}
+
+// Lấy giá bán thấp nhất của sản phẩm
+function getCompareMinPrice(product) {
+    if (!product.storage || product.storage.length === 0) {
+        return null;
+    }
+
+    const prices = product.storage
+        .map(item => Number(item.price))
+        .filter(price => Number.isFinite(price) && price > 0);
+
+    return prices.length ? Math.min(...prices) : null;
+}
+
+// Tạo danh sách dung lượng
+function getCompareStorage(product) {
+    if (!product.storage || product.storage.length === 0) {
+        return "Chưa có dữ liệu";
+    }
+
+    return product.storage
+        .map(item => item.size)
+        .join(" / ");
+}
+
+// Tạo danh sách màu sắc
+function getCompareColors(product) {
+    if (!product.colors || product.colors.length === 0) {
+        return "Chưa có dữ liệu";
+    }
+
+    return product.colors.join(" / ");
+}
+
+// Tạo bảng so sánh hai sản phẩm
+function compareSelectedProducts() {
+    const select1 = document.getElementById("compareProduct1");
+    const select2 = document.getElementById("compareProduct2");
+    const result = document.getElementById("compareResult");
+    const message = document.getElementById("compareMessage");
+
+    if (!select1 || !select2 || !result || !message) return;
+
+    const product1 = getCompareProduct(select1.value);
+    const product2 = getCompareProduct(select2.value);
+
+    message.classList.add("hidden");
+    result.classList.add("hidden");
+
+    if (!product1 || !product2) {
+        message.textContent = "Anh/Chị vui lòng chọn đủ hai mẫu iPhone để so sánh.";
+        message.classList.remove("hidden");
+        return;
+    }
+
+    if (product1.id === product2.id) {
+        message.textContent = "Anh/Chị hãy chọn hai mẫu iPhone khác nhau.";
+        message.classList.remove("hidden");
+        return;
+    }
+
+    const price1 = getCompareMinPrice(product1);
+    const price2 = getCompareMinPrice(product2);
+
+    const rows = [
+        {
+            label: "Giá bán từ",
+            value1: price1 !== null ? formatVND(price1) : "Chưa có dữ liệu",
+            value2: price2 !== null ? formatVND(price2) : "Chưa có dữ liệu"
+        },
+        {
+            label: "Mô tả",
+            value1: product1.shortDesc || "Chưa có dữ liệu",
+            value2: product2.shortDesc || "Chưa có dữ liệu"
+        },
+        {
+            label: "Thông số kỹ thuật",
+            value1: product1.specs || "Chưa có dữ liệu",
+            value2: product2.specs || "Chưa có dữ liệu"
+        },
+        {
+            label: "Dung lượng",
+            value1: getCompareStorage(product1),
+            value2: getCompareStorage(product2)
+        },
+        {
+            label: "Màu sắc",
+            value1: getCompareColors(product1),
+            value2: getCompareColors(product2)
+        },
+        {
+            label: "Điểm nổi bật",
+            value1: product1.highlights || "Chưa có dữ liệu",
+            value2: product2.highlights || "Chưa có dữ liệu"
+        },
+        {
+            label: "Tình trạng",
+            value1: product1.status || "Chưa có dữ liệu",
+            value2: product2.status || "Chưa có dữ liệu"
+        }
+    ];
+
+    
+result.innerHTML = `
+    <div class="max-w-6xl mx-auto">
+
+        <div class="mb-5 text-center">
+            <h4 class="text-lg md:text-xl font-extrabold text-[#174978]">
+                KẾT QUẢ SO SÁNH
+            </h4>
+            <p class="text-xs md:text-sm text-[#6b89a8] mt-1">
+                Đối chiếu thông tin của hai mẫu iPhone đã chọn
+            </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-[#cfe4fa] shadow-sm bg-white">
+            <table class="w-full min-w-[620px] table-fixed border-separate border-spacing-0 text-sm">
+
+                <colgroup>
+                    <col style="width:20%">
+                    <col style="width:40%">
+                    <col style="width:40%">
+                </colgroup>
+
+                <thead>
+                    <tr class="bg-[#edf5ff]">
+
+                        <th class="p-3 md:p-4 text-left font-extrabold text-[#174978] border-b border-[#dceafa]">
+                            TIÊU CHÍ
+                        </th>
+
+                        <th class="p-3 md:p-4 text-center font-extrabold text-[#174978] border-b border-[#dceafa]">
+                            <div class="flex items-center justify-center gap-2 md:gap-3">
+                                ${product1.image ? `
+                                    <img
+                                        src="${compareEscapeHTML(product1.image)}"
+                                        alt="${compareEscapeHTML(product1.name)}"
+                                        class="w-11 h-11 md:w-14 md:h-14 object-contain"
+                                    >
+                                ` : ""}
+                                <span>${compareEscapeHTML(product1.name)}</span>
+                            </div>
+                        </th>
+
+                        <th class="p-3 md:p-4 text-center font-extrabold text-[#174978] border-b border-l border-dashed border-[#b9d5f4]">
+                            <div class="flex items-center justify-center gap-2 md:gap-3">
+                                ${product2.image ? `
+                                    <img
+                                        src="${compareEscapeHTML(product2.image)}"
+                                        alt="${compareEscapeHTML(product2.name)}"
+                                        class="w-11 h-11 md:w-14 md:h-14 object-contain"
+                                    >
+                                ` : ""}
+                                <span>${compareEscapeHTML(product2.name)}</span>
+                            </div>
+                        </th>
+
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${rows.map((row, index) => `
+                        <tr class="${index % 2 === 0 ? "bg-white" : "bg-[#f5f9ff]"}">
+
+                            <td class="p-3 md:p-4 font-bold text-[#285b88] align-middle border-b border-[#e3edf8]">
+                                ${compareEscapeHTML(row.label)}
+                            </td>
+
+                            <td class="p-3 md:p-4 text-center text-[#526f8d] leading-relaxed align-middle border-b border-[#e3edf8]">
+                                ${compareEscapeHTML(row.value1)}
+                            </td>
+
+                            <td class="p-3 md:p-4 text-center text-[#526f8d] leading-relaxed align-middle border-b border-l border-dashed border-[#b9d5f4] border-[#e3edf8]">
+                                ${compareEscapeHTML(row.value2)}
+                            </td>
+
+                        </tr>
+                    `).join("")}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+`;
+
+
+    result.classList.remove("hidden");
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// Khởi tạo chức năng khi trang đã tải xong
+function initCompareFeature() {
+    const select1 = document.getElementById("compareProduct1");
+    const select2 = document.getElementById("compareProduct2");
+    const button = document.getElementById("compareNowBtn");
+
+    if (!select1 || !select2 || !button) return;
+
+    populateCompareOptions();
+
+    select1.addEventListener("change", () => {
+        updateCompareOptions();
+        updateComparePreview(1);
+        updateComparePreview(2);
+    });
+
+    select2.addEventListener("change", () => {
+        updateCompareOptions();
+        updateComparePreview(1);
+        updateComparePreview(2);
+    });
+
+    button.addEventListener("click", compareSelectedProducts);
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCompareFeature);
+} else {
+    initCompareFeature();
+}
+
 
     // Tạo hình minh họa SVG sắc nét đặc trưng cho từng loại thiết bị (dùng làm ảnh chính hoặc fallback tự động)
     function getProductGraphicSVG(type, colorHex = "#8bbbe8", title = "") {
@@ -2131,6 +2887,39 @@ function updateModalSelection(type, index) {
       const summaryItems = cart.map(i =>
     `• ${i.name} (${i.size} - ${i.color}${i.compatibleModel ? " - Phù hợp: " + i.compatibleModel : ""}) x${i.qty}`
 ).join("<br>");
+
+// LƯU ĐƠN HÀNG VÀO LỊCH SỬ
+const savedOrders = JSON.parse(
+    localStorage.getItem("appleStoreOrders") || "[]"
+);
+
+const newOrder = {
+    id: "DH" + Date.now(),
+
+    // Gắn đơn hàng với tài khoản đang đăng nhập
+    accountPhone: appleStoreLoggedInPhone || phone,
+
+    name: name,
+    phone: phone,
+    address: address,
+    payment: payment,
+
+    // Lưu danh sách sản phẩm tại thời điểm đặt hàng
+    items: cart.map(item => ({ ...item })),
+
+    total: totalText,
+
+    status: "pending",
+
+    createdAt: new Date().toISOString()
+};
+
+savedOrders.push(newOrder);
+
+localStorage.setItem(
+    "appleStoreOrders",
+    JSON.stringify(savedOrders)
+);
       document.getElementById("orderSuccessDetails").innerHTML = `
         <div><strong>Khách hàng:</strong> ${name} (${phone})</div>
         <div><strong>Địa chỉ nhận:</strong> ${address}</div>
@@ -2244,16 +3033,122 @@ function updateModalSelection(type, index) {
       setActiveFilter("all");
     }
 
-    // Tìm kiếm đồng bộ Desktop & Mobile
-    function handleSearch(val) {
-      searchQuery = val;
-      document.getElementById("headerSearchInput").value = val;
-      document.getElementById("mobileSearchInput").value = val;
-      renderProducts();
+    // TÌM KIẾM VÀ GỢI Ý SẢN PHẨM DESKTOP & MOBILE
+
+function renderSearchSuggestions(keyword) {
+    const desktopBox = document.getElementById("desktopSearchSuggestions");
+    const mobileBox = document.getElementById("mobileSearchSuggestions");
+
+    const q = keyword.trim().toLocaleLowerCase("vi");
+
+    if (!q) {
+        desktopBox.classList.add("hidden");
+        mobileBox.classList.add("hidden");
+        return;
     }
 
-    document.getElementById("headerSearchInput").addEventListener("input", e => handleSearch(e.target.value));
-    document.getElementById("mobileSearchInput").addEventListener("input", e => handleSearch(e.target.value));
+    // Tìm sản phẩm theo tên
+    const matches = products.filter(p =>
+        p.name.toLocaleLowerCase("vi").includes(q)
+    ).slice(0, 6);
+
+    if (matches.length === 0) {
+    const emptyHTML = `
+        <div class="px-4 py-5 text-center">
+            <i class="fa-solid fa-magnifying-glass text-2xl text-[#9bb9d8] mb-2"></i>
+            <p class="text-sm font-semibold text-[#174978]">
+                Không tìm thấy sản phẩm
+            </p>
+            <p class="text-xs text-[#8ba7c4] mt-1">
+                Anh/Chị thử tìm kiếm với từ khóa khác nhé
+            </p>
+        </div>
+    `;
+
+    desktopBox.innerHTML = emptyHTML;
+    mobileBox.innerHTML = emptyHTML;
+
+    desktopBox.classList.remove("hidden");
+    mobileBox.classList.remove("hidden");
+    return;
+}
+
+   const suggestionsHTML = matches.map(p => `
+    <button
+        type="button"
+        onclick="selectSearchSuggestion(${p.id})"
+        class="w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-[#edf6ff] transition-colors border-b border-[#edf2f8] last:border-0">
+
+        <span class="w-12 h-12 shrink-0 flex items-center justify-center rounded-lg bg-[#f5f9ff] overflow-hidden">
+            ${
+                p.image
+                ? `<img src="${p.image}"
+                       alt="${p.name}"
+                       class="w-full h-full object-contain"
+                       onerror="this.style.display='none'">`
+                : `<i class="fa-solid fa-image text-[#9bb9d8] text-xl"></i>`
+            }
+        </span>
+
+        <span class="min-w-0 flex-1">
+            <span class="block text-sm font-semibold text-[#174978] truncate">
+                ${p.name}
+            </span>
+        </span>
+
+        <i class="fa-solid fa-chevron-right text-xs text-[#9bb9d8] shrink-0"></i>
+    </button>
+`).join("");
+
+    desktopBox.innerHTML = suggestionsHTML;
+    mobileBox.innerHTML = suggestionsHTML;
+
+    desktopBox.classList.remove("hidden");
+    mobileBox.classList.remove("hidden");
+}
+
+
+// Xử lý khi bấm vào tên sản phẩm gợi ý
+function selectSearchSuggestion(productId) {
+    const product = products.find(p => p.id === productId);
+
+    if (!product) return;
+
+    searchQuery = product.name;
+
+    document.getElementById("headerSearchInput").value = product.name;
+    document.getElementById("mobileSearchInput").value = product.name;
+
+    document.getElementById("desktopSearchSuggestions").classList.add("hidden");
+    document.getElementById("mobileSearchSuggestions").classList.add("hidden");
+
+    setActiveFilter("all");
+    renderProducts();
+
+    document.getElementById("products-section").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+// Đồng bộ tìm kiếm Desktop và Mobile
+function handleSearch(val) {
+    searchQuery = val;
+
+    document.getElementById("headerSearchInput").value = val;
+    document.getElementById("mobileSearchInput").value = val;
+
+    renderSearchSuggestions(val);
+    renderProducts();
+}
+
+document.getElementById("headerSearchInput").addEventListener("input", e => {
+    handleSearch(e.target.value);
+});
+
+document.getElementById("mobileSearchInput").addEventListener("input", e => {
+    handleSearch(e.target.value);
+});;
 
     document.getElementById("sortSelect").addEventListener("change", e => {
       sortOrder = e.target.value;
@@ -2291,5 +3186,850 @@ function updateModalSelection(type, index) {
     renderComboAccessories();
     updateCartUI();
   </script>
+  <script>
+// ======================================
+// ĐĂNG NHẬP TÀI KHOẢN - APPLE STORE
+// ======================================
+
+let appleStoreLoggedInPhone = "";
+let appleStoreUserName =
+    localStorage.getItem("appleStoreUserName") || "";
+// MỞ POPUP ĐĂNG NHẬP
+function openLoginModal() {
+    const modal = document.getElementById("loginModal");
+
+    if (!modal) return;
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+
+    document.getElementById("loginPhoneStep").classList.remove("hidden");
+    document.getElementById("loginOtpStep").classList.add("hidden");
+
+    document.getElementById("loginPhoneError").classList.add("hidden");
+    document.getElementById("loginOtpError").classList.add("hidden");
+}
+
+// ĐÓNG POPUP
+function closeLoginModal() {
+    const modal = document.getElementById("loginModal");
+
+    if (!modal) return;
+
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+}
+
+// KIỂM TRA SỐ ĐIỆN THOẠI
+function submitPhoneLogin() {
+    const phoneInput = document.getElementById("loginPhoneInput");
+    const phone = phoneInput.value.trim();
+
+    const phoneError = document.getElementById("loginPhoneError");
+
+    if (!/^0\d{9}$/.test(phone)) {
+        phoneError.classList.remove("hidden");
+        return;
+    }
+
+    phoneError.classList.add("hidden");
+
+    document.getElementById("loginPhoneStep").classList.add("hidden");
+    document.getElementById("loginOtpStep").classList.remove("hidden");
+
+    document.querySelectorAll(".otp-digit").forEach(input => {
+    input.value = "";
+});
+
+document.getElementById("loginOtpInput").value = "";
+    document.getElementById("loginOtpInput").focus();
+}
+
+// QUAY LẠI NHẬP SỐ ĐIỆN THOẠI
+function backToPhoneLogin() {
+    document.getElementById("loginOtpStep").classList.add("hidden");
+    document.getElementById("loginPhoneStep").classList.remove("hidden");
+
+    document.getElementById("loginOtpError").classList.add("hidden");
+}
+
+// ======================================
+// XỬ LÝ 6 Ô NHẬP OTP
+// ======================================
+
+function initOTPInputs() {
+    const inputs = document.querySelectorAll(".otp-digit");
+    const hiddenInput = document.getElementById("loginOtpInput");
+
+    if (!inputs.length || !hiddenInput) return;
+
+    function updateOTP() {
+        hiddenInput.value = Array.from(inputs)
+            .map(input => input.value)
+            .join("");
+    }
+
+    inputs.forEach((input, index) => {
+
+        input.addEventListener("input", function() {
+            this.value = this.value.replace(/\D/g, "").slice(-1);
+
+            if (this.value && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+
+            updateOTP();
+        });
+
+        input.addEventListener("keydown", function(event) {
+            if (event.key === "Backspace" && !this.value && index > 0) {
+                inputs[index - 1].focus();
+            }
+
+            if (event.key === "ArrowLeft" && index > 0) {
+                inputs[index - 1].focus();
+            }
+
+            if (event.key === "ArrowRight" && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+        });
+
+        input.addEventListener("paste", function(event) {
+            event.preventDefault();
+
+            const pasted = event.clipboardData
+                .getData("text")
+                .replace(/\D/g, "")
+                .slice(0, 6);
+
+            inputs.forEach((item, i) => {
+                item.value = pasted[i] || "";
+            });
+
+            updateOTP();
+
+            inputs[Math.min(pasted.length, 5)].focus();
+        });
+    });
+}
+
+initOTPInputs();
+
+// XÁC NHẬN OTP DEMO
+function verifyDemoOTP() {
+    const otpInput = document.getElementById("loginOtpInput");
+    const otp = otpInput.value.trim();
+
+    const otpError = document.getElementById("loginOtpError");
+
+    if (!/^\d{6}$/.test(otp)) {
+        otpError.classList.remove("hidden");
+        return;
+    }
+
+    otpError.classList.add("hidden");
+
+    appleStoreLoggedInPhone =
+        document.getElementById("loginPhoneInput").value.trim();
+        // LƯU TÀI KHOẢN VÀO TRÌNH DUYỆT
+localStorage.setItem("appleStorePhone", appleStoreLoggedInPhone);
+
+    // CẬP NHẬT HEADER
+updateAccountHeader();
+
+    // ĐÓNG POPUP
+    closeLoginModal();
+
+    alert("Đăng nhập thành công!");
+}
+
+// ======================================
+// MENU TÀI KHOẢN
+// ======================================
+
+// MỞ / ĐÓNG MENU TÀI KHOẢN
+function handleAccountButtonClick() {
+    if (!appleStoreLoggedInPhone) {
+        openLoginModal();
+        return;
+    }
+
+    const dropdown = document.getElementById("accountDropdown");
+    const arrow = document.getElementById("accountArrow");
+
+    dropdown.classList.toggle("hidden");
+
+    if (arrow) {
+        arrow.classList.toggle("rotate-180");
+    }
+}
+
+
+// CẬP NHẬT HEADER SAU ĐĂNG NHẬP
+function updateAccountHeader() {
+    const buttonText = document.getElementById("accountButtonText");
+    const phoneText = document.getElementById("accountPhoneText");
+    const arrow = document.getElementById("accountArrow");
+
+    if (appleStoreLoggedInPhone) {
+
+        buttonText.textContent =
+            appleStoreUserName || appleStoreLoggedInPhone;
+
+        phoneText.textContent = appleStoreLoggedInPhone;
+
+        arrow.classList.remove("hidden");
+
+    } else {
+
+        buttonText.textContent = "Đăng nhập";
+        phoneText.textContent = "";
+
+        arrow.classList.add("hidden");
+    }
+}
+
+
+// ĐÓNG MENU KHI BẤM RA NGOÀI
+document.addEventListener("click", function(event) {
+    const wrapper = document.getElementById("accountMenuWrapper");
+    const dropdown = document.getElementById("accountDropdown");
+    const arrow = document.getElementById("accountArrow");
+
+    if (wrapper && !wrapper.contains(event.target)) {
+        dropdown.classList.add("hidden");
+
+        if (arrow) {
+            arrow.classList.remove("rotate-180");
+        }
+    }
+});
+
+// ĐĂNG XUẤT
+function logoutAppleStore() {
+    if (!confirm("Anh/Chị có chắc chắn muốn đăng xuất không?")) {
+        return;
+    }
+
+    appleStoreLoggedInPhone = "";
+    // XÓA TÀI KHOẢN ĐÃ LƯU
+localStorage.removeItem("appleStorePhone");
+
+    updateAccountHeader();
+
+    document.getElementById("accountDropdown").classList.add("hidden");
+
+    alert("Đã đăng xuất tài khoản!");
+}
+
+
+// ======================================
+// THÔNG TIN TÀI KHOẢN
+// ======================================
+
+// MỞ POPUP THÔNG TIN TÀI KHOẢN
+async function openAccountInfo() {
+
+    if (!appleStoreLoggedInPhone) {
+        alert("Vui lòng đăng nhập trước!");
+        return;
+    }
+
+    document.getElementById("accountDropdown").classList.add("hidden");
+
+    const savedName = localStorage.getItem("appleStoreUserName") || "";
+    const savedEmail = localStorage.getItem("appleStoreEmail") || "";
+
+    const savedProvince = localStorage.getItem("appleStoreAddressProvince") || "";
+    const savedWard = localStorage.getItem("appleStoreAddressWard") || "";
+    const savedDetail = localStorage.getItem("appleStoreAddressDetail") || "";
+
+    document.getElementById("accountInfoPhone").value = appleStoreLoggedInPhone;
+    document.getElementById("accountInfoName").value = savedName;
+    document.getElementById("accountInfoEmail").value = savedEmail;
+    document.getElementById("accountInfoDetail").value = savedDetail;
+
+    const provinceSelect = document.getElementById("accountInfoProvince");
+    const wardSelect = document.getElementById("accountInfoWard");
+
+    // TẢI DANH SÁCH TỈNH NẾU CHƯA CÓ
+    if (provinceSelect.options.length <= 1) {
+        await loadAccountProvinces();
+    }
+
+    // KHÔI PHỤC TỈNH ĐÃ CHỌN
+    provinceSelect.value = savedProvince;
+
+    // TẢI DANH SÁCH PHƯỜNG/XÃ THEO TỈNH
+    if (savedProvince) {
+
+        await loadAccountWards(savedProvince);
+
+        wardSelect.value = savedWard;
+    } else {
+
+        wardSelect.innerHTML =
+            '<option value="">Chọn Phường/Xã</option>';
+
+        wardSelect.disabled = true;
+    }
+
+    document.getElementById("accountInfoError").classList.add("hidden");
+
+    const modal = document.getElementById("accountInfoModal");
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+}
+
+// ĐÓNG POPUP
+function closeAccountInfo() {
+    const modal = document.getElementById("accountInfoModal");
+
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+}
+
+// LƯU THÔNG TIN TÀI KHOẢN
+function saveAccountInfo() {
+
+    const name = document.getElementById("accountInfoName").value.trim();
+    const email = document.getElementById("accountInfoEmail").value.trim();
+
+    const error = document.getElementById("accountInfoError");
+
+    const provinceSelect = document.getElementById("accountInfoProvince");
+    const wardSelect = document.getElementById("accountInfoWard");
+    const detailInput = document.getElementById("accountInfoDetail");
+
+    // LẤY THÔNG TIN ĐỊA CHỈ
+    const provinceCode = provinceSelect.value;
+    const wardCode = wardSelect.value;
+
+    const province = provinceCode
+        ? provinceSelect.options[provinceSelect.selectedIndex].text
+        : "";
+
+    const ward = wardCode
+        ? wardSelect.options[wardSelect.selectedIndex].text
+        : "";
+
+    const detail = detailInput.value.trim();
+
+    error.classList.add("hidden");
+
+    // KIỂM TRA HỌ TÊN
+    if (!name) {
+        error.textContent = "Vui lòng nhập họ và tên.";
+        error.classList.remove("hidden");
+        return;
+    }
+
+    // KIỂM TRA EMAIL
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        error.textContent = "Địa chỉ email không hợp lệ.";
+        error.classList.remove("hidden");
+        return;
+    }
+
+    // KIỂM TRA ĐỊA CHỈ
+    const hasAddress = provinceCode || wardCode || detail;
+
+    if (hasAddress && (!provinceCode || !wardCode || !detail)) {
+        error.textContent = "Vui lòng chọn đầy đủ Tỉnh/Thành phố, Phường/Xã và nhập địa chỉ cụ thể.";
+        error.classList.remove("hidden");
+        return;
+    }
+
+    // GHÉP ĐỊA CHỈ HOÀN CHỈNH
+    const address = hasAddress
+        ? `${detail}, ${ward}, ${province}`
+        : "";
+
+    // LƯU VÀO LOCALSTORAGE
+    localStorage.setItem("appleStoreUserName", name);
+    localStorage.setItem("appleStoreEmail", email);
+    localStorage.setItem("appleStoreAddress", address);
+
+    localStorage.setItem("appleStoreAddressProvince", provinceCode);
+    localStorage.setItem("appleStoreAddressWard", wardCode);
+    localStorage.setItem("appleStoreAddressDetail", detail);
+
+    // CẬP NHẬT HEADER
+    appleStoreUserName = name;
+    updateAccountHeader();
+
+    closeAccountInfo();
+
+    alert("Đã lưu thông tin tài khoản thành công!");
+}
+
+
+// LỊCH SỬ ĐƠN HÀNG
+// ======================================
+// LỊCH SỬ ĐƠN HÀNG - APPLE STORE
+// ======================================
+
+// TRẠNG THÁI BỘ LỌC
+let currentOrderFilter = "all";
+
+
+// LẤY ĐƠN HÀNG ĐÃ LƯU
+function getSavedOrders() {
+    try {
+        return JSON.parse(
+            localStorage.getItem("appleStoreOrders") || "[]"
+        );
+    } catch (error) {
+        return [];
+    }
+}
+
+
+// CHUYỂN KÝ TỰ ĐẶC BIỆT THÀNH HTML AN TOÀN
+function escapeOrderHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+
+// MỞ LỊCH SỬ ĐƠN HÀNG
+function openOrderHistory() {
+
+    if (!appleStoreLoggedInPhone) {
+        alert("Vui lòng đăng nhập trước!");
+        return;
+    }
+
+    document.getElementById("accountDropdown")
+        .classList.add("hidden");
+
+    const modal = document.getElementById("orderHistoryModal");
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+
+    currentOrderFilter = "all";
+
+    renderOrderHistory();
+}
+
+
+// ĐÓNG LỊCH SỬ ĐƠN HÀNG
+function closeOrderHistory() {
+
+    const modal = document.getElementById("orderHistoryModal");
+
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+}
+
+
+// LỌC ĐƠN HÀNG
+function filterOrders(status) {
+
+    currentOrderFilter = status;
+
+    // Cập nhật giao diện nút lọc
+    document.querySelectorAll(".order-filter").forEach(button => {
+
+        const isActive = button.getAttribute("onclick")
+            .includes("'" + status + "'");
+
+        button.classList.toggle(
+            "bg-[#3b8fe6]",
+            isActive
+        );
+
+        button.classList.toggle(
+            "text-white",
+            isActive
+        );
+
+        button.classList.toggle(
+            "bg-[#eaf4ff]",
+            !isActive
+        );
+
+        button.classList.toggle(
+            "text-[#174978]",
+            !isActive
+        );
+    });
+
+    renderOrderHistory();
+}
+
+
+// HIỂN THỊ DANH SÁCH ĐƠN HÀNG
+function renderOrderHistory() {
+
+    const container = document.getElementById("orderHistoryList");
+
+    // Chỉ lấy đơn hàng của tài khoản đang đăng nhập
+    const myOrders = getSavedOrders().filter(order =>
+        order.accountPhone === appleStoreLoggedInPhone
+    );
+
+    // Lọc theo trạng thái
+    const filteredOrders = currentOrderFilter === "all"
+        ? myOrders
+        : myOrders.filter(order =>
+            order.status === currentOrderFilter
+        );
+
+    // CHƯA CÓ ĐƠN HÀNG
+    if (myOrders.length === 0) {
+
+        container.innerHTML = `
+            <div class="text-center py-12">
+
+                <i class="fa-solid fa-box-open text-5xl text-[#b8d5f2] mb-4"></i>
+
+                <h4 class="text-base font-extrabold text-[#174978]">
+                    Bạn chưa có đơn hàng nào
+                </h4>
+
+                <p class="text-xs text-[#6f93b5] mt-2">
+                    Các đơn hàng bạn đặt sẽ được hiển thị tại đây.
+                </p>
+
+            </div>
+        `;
+
+        return;
+    }
+
+    // KHÔNG CÓ ĐƠN HÀNG THUỘC TRẠNG THÁI ĐANG LỌC
+    if (filteredOrders.length === 0) {
+
+        container.innerHTML = `
+            <div class="text-center py-10">
+
+                <i class="fa-solid fa-box-open text-4xl text-[#b8d5f2] mb-3"></i>
+
+                <p class="text-sm font-bold text-[#174978]">
+                    Không có đơn hàng ở trạng thái này
+                </p>
+
+                <p class="text-xs text-[#6f93b5] mt-2">
+                    Hãy thử chọn trạng thái khác.
+                </p>
+
+            </div>
+        `;
+
+        return;
+    }
+
+    // HIỂN THỊ ĐƠN HÀNG
+    container.innerHTML = filteredOrders
+        .slice()
+        .reverse()
+        .map(order => {
+
+            const statusInfo = {
+                pending: {
+                    label: "Chờ xác nhận",
+                    color: "bg-amber-50 text-amber-600"
+                },
+
+                shipping: {
+                    label: "Đang giao",
+                    color: "bg-blue-50 text-blue-600"
+                },
+
+                completed: {
+                    label: "Đã giao",
+                    color: "bg-green-50 text-green-600"
+                },
+
+                cancelled: {
+                    label: "Đã hủy",
+                    color: "bg-red-50 text-red-600"
+                }
+            };
+
+            const status = statusInfo[order.status] || {
+                label: "Không xác định",
+                color: "bg-gray-100 text-gray-600"
+            };
+
+            const date = new Date(order.createdAt);
+
+            const dateText = isNaN(date.getTime())
+                ? "Không xác định"
+                : date.toLocaleString("vi-VN");
+
+            const itemsHTML = (order.items || []).map(item => `
+                <div class="flex justify-between gap-3 text-xs py-2 border-b border-[#eaf4ff]">
+
+                    <div class="min-w-0">
+                        <p class="font-bold text-[#174978]">
+                            ${escapeOrderHTML(item.name)}
+                        </p>
+
+                        <p class="text-[#6f93b5] mt-1">
+                            ${escapeOrderHTML(item.size || "")}
+                            • ${escapeOrderHTML(item.color || "")}
+                            ${item.compatibleModel
+                                ? " • Phù hợp: " + escapeOrderHTML(item.compatibleModel)
+                                : ""}
+                        </p>
+                    </div>
+
+                    <span class="font-bold text-[#2574c9] whitespace-nowrap">
+                        x${Number(item.qty) || 0}
+                    </span>
+
+                </div>
+            `).join("");
+
+            return `
+                <div class="bg-[#f7fbff] border border-[#cfe4fa] rounded-2xl p-4">
+
+                    <!-- THÔNG TIN ĐƠN HÀNG -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+
+                        <div>
+                            <p class="text-xs font-extrabold text-[#174978]">
+                                Mã đơn: ${escapeOrderHTML(order.id)}
+                            </p>
+
+                            <p class="text-[10px] text-[#8ba7c4] mt-1">
+                                ${escapeOrderHTML(dateText)}
+                            </p>
+                        </div>
+
+                        <span class="px-3 py-1 rounded-full text-[10px] font-extrabold ${status.color}">
+                            ${status.label}
+                        </span>
+
+                    </div>
+
+                    <!-- SẢN PHẨM -->
+                    <div class="border-t border-[#cfe4fa] pt-2">
+
+                        <p class="text-xs font-extrabold text-[#174978] mb-1">
+                            Sản phẩm đã đặt
+                        </p>
+
+                        ${itemsHTML}
+
+                    </div>
+
+                    <!-- ĐỊA CHỈ -->
+                    <div class="mt-3 text-xs text-[#5c7e9e] space-y-1">
+
+                        <p>
+                            <strong>Người nhận:</strong>
+                            ${escapeOrderHTML(order.name)}
+                        </p>
+
+                        <p>
+                            <strong>Số điện thoại:</strong>
+                            ${escapeOrderHTML(order.phone)}
+                        </p>
+
+                        <p>
+                            <strong>Địa chỉ:</strong>
+                            ${escapeOrderHTML(order.address)}
+                        </p>
+
+                        <p>
+                            <strong>Thanh toán:</strong>
+                            ${escapeOrderHTML(order.payment)}
+                        </p>
+
+                    </div>
+
+                    <!-- TỔNG TIỀN -->
+                    <div class="flex justify-between items-center border-t border-[#cfe4fa] mt-3 pt-3">
+
+                        <span class="text-xs font-bold text-[#174978]">
+                            Tổng thanh toán
+                        </span>
+
+                        <span class="text-sm font-extrabold text-[#2574c9]">
+                            ${escapeOrderHTML(order.total)}
+                        </span>
+
+                                        </div>
+
+                    <!-- NÚT HỦY ĐƠN -->
+                    ${order.status === "pending" ? `
+                        <div class="mt-4 flex justify-end">
+                            <button
+                                type="button"
+                                onclick="cancelOrder('${escapeOrderHTML(order.id)}')"
+                                class="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-600 text-xs font-bold transition-all">
+                                <i class="fa-solid fa-xmark mr-1"></i>
+                                Hủy đơn hàng
+                            </button>
+                        </div>
+                    ` : ""}
+
+                </div>
+            `;
+
+        }).join("");
+}
+// HỦY ĐƠN HÀNG
+function cancelOrder(orderId) {
+
+    const confirmCancel = confirm(
+        "Bạn có chắc chắn muốn hủy đơn hàng này không?"
+    );
+
+    if (!confirmCancel) return;
+
+    const orders = getSavedOrders();
+
+    const orderIndex = orders.findIndex(order =>
+        order.id === orderId &&
+        order.accountPhone === appleStoreLoggedInPhone
+    );
+
+    if (orderIndex === -1) {
+        alert("Không tìm thấy đơn hàng.");
+        return;
+    }
+
+    if (orders[orderIndex].status !== "pending") {
+        alert("Chỉ có thể hủy đơn hàng đang chờ xác nhận.");
+        return;
+    }
+
+    orders[orderIndex].status = "cancelled";
+
+    localStorage.setItem(
+        "appleStoreOrders",
+        JSON.stringify(orders)
+    );
+
+    renderOrderHistory();
+
+    alert("Đơn hàng đã được hủy thành công.");
+}
+// ĐÓNG POPUP BẰNG PHÍM ESC
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeLoginModal();
+        closeAccountInfo();
+        closeOrderHistory();
+
+    }
+
+});
+// KHÔI PHỤC TÀI KHOẢN KHI TẢI LẠI TRANG
+appleStoreLoggedInPhone =
+    localStorage.getItem("appleStorePhone") || "";
+
+// CẬP NHẬT HEADER
+updateAccountHeader();
+// DANH SÁCH TỈNH/THÀNH PHỐ VÀ PHƯỜNG/XÃ
+const accountInfoProvince = document.getElementById("accountInfoProvince");
+const accountInfoWard = document.getElementById("accountInfoWard");
+
+const addressAPI = "https://diachiviet.com/api/v1/";
+
+// TẢI DANH SÁCH TỈNH/THÀNH PHỐ
+async function loadAccountProvinces() {
+
+    try {
+        const response = await fetch(addressAPI + "tinh.json");
+
+        if (!response.ok) {
+            throw new Error("Không tải được danh sách tỉnh.");
+        }
+
+        const data = await response.json();
+
+        data.dong.forEach(province => {
+
+            const slug = new URL(province.url).pathname.split("/")[2];
+
+            accountInfoProvince.add(
+                new Option(province.ten, slug)
+            );
+
+        });
+
+    } catch (error) {
+        console.error("Lỗi tải tỉnh/thành phố:", error);
+        alert("Không thể tải danh sách tỉnh/thành phố. Anh hãy kiểm tra kết nối mạng.");
+    }
+}
+
+// TẢI DANH SÁCH PHƯỜNG/XÃ
+async function loadAccountWards(provinceSlug) {
+
+    accountInfoWard.innerHTML =
+        '<option value="">Đang tải danh sách Phường/Xã...</option>';
+
+    accountInfoWard.disabled = true;
+
+    try {
+        const response = await fetch(
+            addressAPI + "xa/" + provinceSlug + ".json"
+        );
+
+        if (!response.ok) {
+            throw new Error("Không tải được danh sách Phường/Xã.");
+        }
+
+        const data = await response.json();
+
+        accountInfoWard.innerHTML =
+            '<option value="">Chọn Phường/Xã</option>';
+
+        data.dong.forEach(ward => {
+            accountInfoWard.add(
+                new Option(ward.ten, ward.ma_xa)
+            );
+        });
+
+        accountInfoWard.disabled = false;
+
+    } catch (error) {
+
+        console.error("Lỗi tải Phường/Xã:", error);
+
+        accountInfoWard.innerHTML =
+            '<option value="">Không tải được danh sách</option>';
+
+        accountInfoWard.disabled = true;
+
+        alert("Không thể tải danh sách Phường/Xã. Anh thử lại nhé.");
+    }
+}
+
+// KHI CHỌN TỈNH/THÀNH PHỐ
+accountInfoProvince.addEventListener("change", async function () {
+
+    const provinceSlug = this.value;
+
+    if (!provinceSlug) {
+        accountInfoWard.innerHTML =
+            '<option value="">Chọn Phường/Xã</option>';
+
+        accountInfoWard.disabled = true;
+        return;
+    }
+
+    await loadAccountWards(provinceSlug);
+});
+
+// KHỞI TẠO DANH SÁCH TỈNH
+loadAccountProvinces();
+</script>
 </body>
 </html>
